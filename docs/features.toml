@@ -1,0 +1,669 @@
+# Feature map. scripts/map_check.py reads the features from the code (SOURCES): the names in the
+# __all__ list of src/humanize/__init__.py (function), the locale folders (locale), and the CI
+# workflows and the scripts (tooling). Edit this file; scripts/check regenerates docs/features.md.
+
+[contract]
+default_branch = "main"
+
+[kinds.function]
+summary = "A public function of the humanize package, exported from src/humanize/__init__.py"
+change  = ["src/humanize/__init__.py", "docs/index.md"]
+
+[kinds.locale]
+summary = "The translation of the messages, one per locale folder under src/humanize/locale"
+change  = ["scripts/update-translations.sh", "tests/test_i18n.py"]
+
+[kinds.tooling]
+summary = "A CI workflow or a script that checks, builds or tests the repository"
+change  = ["AGENTS.md", ".github/CONTRIBUTING.md"]
+
+[features.apnumber]
+kind     = "function"
+summary  = "The public function humanize.apnumber, defined in humanize.number"
+code     = ["src/humanize/number.py#def apnumber("]
+tests    = ["tests/test_number.py#def test_apnumber("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/apnumber.md"
+
+[features.clamp]
+kind     = "function"
+summary  = "The public function humanize.clamp, defined in humanize.number"
+code     = ["src/humanize/number.py#def clamp("]
+tests    = ["tests/test_number.py#def test_clamp("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/clamp.md"
+
+[features.fractional]
+kind     = "function"
+summary  = "The public function humanize.fractional, defined in humanize.number"
+code     = ["src/humanize/number.py#def fractional("]
+tests    = ["tests/test_number.py#def test_fractional("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/fractional.md"
+
+[features.intcomma]
+kind     = "function"
+summary  = "The public function humanize.intcomma, defined in humanize.number"
+code     = ["src/humanize/number.py#def intcomma("]
+tests    = ["tests/test_number.py#def test_intcomma("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/intcomma.md"
+
+[features.intword]
+kind     = "function"
+summary  = "The public function humanize.intword, defined in humanize.number"
+code     = ["src/humanize/number.py#def intword("]
+tests    = ["tests/test_number.py#def test_intword("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/intword.md"
+
+[features.metric]
+kind     = "function"
+summary  = "The public function humanize.metric, defined in humanize.number"
+code     = ["src/humanize/number.py#def metric("]
+tests    = ["tests/test_number.py#def test_metric("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/metric.md"
+
+[features.ordinal]
+kind     = "function"
+summary  = "The public function humanize.ordinal, defined in humanize.number"
+code     = ["src/humanize/number.py#def ordinal("]
+tests    = ["tests/test_number.py#def test_ordinal("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/ordinal.md"
+
+[features.scientific]
+kind     = "function"
+summary  = "The public function humanize.scientific, defined in humanize.number"
+code     = ["src/humanize/number.py#def scientific("]
+tests    = ["tests/test_number.py#def test_scientific("]
+docs     = ["docs/number.md#::: humanize.number"]
+change   = []
+verify   = "verify/scientific.md"
+
+[features.naturaldate]
+kind     = "function"
+summary  = "The public function humanize.naturaldate, defined in humanize.time"
+code     = ["src/humanize/time.py#def naturaldate("]
+tests    = ["tests/test_time.py#def test_naturaldate("]
+docs     = ["docs/time.md#::: humanize.time"]
+change   = []
+verify   = "verify/naturaldate.md"
+
+[features.naturalday]
+kind     = "function"
+summary  = "The public function humanize.naturalday, defined in humanize.time"
+code     = ["src/humanize/time.py#def naturalday("]
+tests    = ["tests/test_time.py#def test_naturalday("]
+docs     = ["docs/time.md#::: humanize.time"]
+change   = []
+verify   = "verify/naturalday.md"
+
+[features.naturaldelta]
+kind     = "function"
+summary  = "The public function humanize.naturaldelta, defined in humanize.time"
+code     = ["src/humanize/time.py#def naturaldelta("]
+tests    = ["tests/test_time.py#def test_naturaldelta("]
+docs     = ["docs/time.md#::: humanize.time"]
+change   = []
+verify   = "verify/naturaldelta.md"
+
+[features.naturaltime]
+kind     = "function"
+summary  = "The public function humanize.naturaltime, defined in humanize.time"
+code     = ["src/humanize/time.py#def naturaltime("]
+tests    = ["tests/test_time.py#def test_naturaltime("]
+docs     = ["docs/time.md#::: humanize.time"]
+change   = []
+verify   = "verify/naturaltime.md"
+
+[features.precisedelta]
+kind     = "function"
+summary  = "The public function humanize.precisedelta, defined in humanize.time"
+code     = ["src/humanize/time.py#def precisedelta("]
+tests    = ["tests/test_time.py#def test_precisedelta_"]
+docs     = ["docs/time.md#::: humanize.time"]
+change   = []
+verify   = "verify/precisedelta.md"
+
+[features.naturalsize]
+kind     = "function"
+summary  = "The public function humanize.naturalsize, defined in humanize.filesize"
+code     = ["src/humanize/filesize.py#def naturalsize("]
+tests    = ["tests/test_filesize.py#def test_naturalsize("]
+docs     = ["docs/filesize.md#::: humanize.filesize"]
+change   = []
+verify   = "verify/naturalsize.md"
+
+[features.activate]
+kind     = "function"
+summary  = "The public function humanize.activate, defined in humanize.i18n"
+code     = ["src/humanize/i18n.py#def activate("]
+tests    = ["tests/test_i18n.py#class TestActivate"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/activate.md"
+
+[features.deactivate]
+kind     = "function"
+summary  = "The public function humanize.deactivate, defined in humanize.i18n"
+code     = ["src/humanize/i18n.py#def deactivate("]
+tests    = ["tests/test_i18n.py#class TestActivate"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/deactivate.md"
+
+[features.decimal_separator]
+kind     = "function"
+summary  = "The public function humanize.decimal_separator, defined in humanize.i18n"
+code     = ["src/humanize/i18n.py#def decimal_separator("]
+tests    = ["tests/test_i18n.py#def test_i18n("]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/decimal_separator.md"
+
+[features.thousands_separator]
+kind     = "function"
+summary  = "The public function humanize.thousands_separator, defined in humanize.i18n"
+code     = ["src/humanize/i18n.py#def thousands_separator("]
+tests    = ["tests/test_i18n.py#def test_i18n("]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/thousands_separator.md"
+
+[features.natural_list]
+kind     = "function"
+summary  = "The public function humanize.natural_list, defined in humanize.lists"
+code     = ["src/humanize/lists.py#def natural_list("]
+tests    = ["tests/test_lists.py#def test_natural_list("]
+docs     = ["docs/lists.md#::: humanize.lists"]
+change   = []
+exemplar = true
+verify   = "verify/natural_list.md"
+
+[features.ar]
+kind     = "locale"
+summary  = "The translation of the messages for the locale ar"
+code     = ["src/humanize/locale/ar/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/ar.md"
+
+[features.bn-bd]
+kind     = "locale"
+summary  = "The translation of the messages for the locale bn_BD"
+code     = ["src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/bn-bd.md"
+
+[features.ca-es]
+kind     = "locale"
+summary  = "The translation of the messages for the locale ca_ES"
+code     = ["src/humanize/locale/ca_ES/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/ca-es.md"
+
+[features.da-dk]
+kind     = "locale"
+summary  = "The translation of the messages for the locale da_DK"
+code     = ["src/humanize/locale/da_DK/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/da-dk.md"
+
+[features.de-de]
+kind     = "locale"
+summary  = "The translation of the messages for the locale de_DE"
+code     = ["src/humanize/locale/de_DE/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/de-de.md"
+
+[features.el-gr]
+kind     = "locale"
+summary  = "The translation of the messages for the locale el_GR"
+code     = ["src/humanize/locale/el_GR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/el-gr.md"
+
+[features.eo]
+kind     = "locale"
+summary  = "The translation of the messages for the locale eo"
+code     = ["src/humanize/locale/eo/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/eo.md"
+
+[features.es-es]
+kind     = "locale"
+summary  = "The translation of the messages for the locale es_ES"
+code     = ["src/humanize/locale/es_ES/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/es-es.md"
+
+[features.eu]
+kind     = "locale"
+summary  = "The translation of the messages for the locale eu"
+code     = ["src/humanize/locale/eu/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/eu.md"
+
+[features.fa-ir]
+kind     = "locale"
+summary  = "The translation of the messages for the locale fa_IR"
+code     = ["src/humanize/locale/fa_IR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/fa-ir.md"
+
+[features.fi-fi]
+kind     = "locale"
+summary  = "The translation of the messages for the locale fi_FI"
+code     = ["src/humanize/locale/fi_FI/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/fi-fi.md"
+
+[features.fr-fr]
+kind     = "locale"
+summary  = "The translation of the messages for the locale fr_FR"
+code     = ["src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/fr-fr.md"
+
+[features.he-il]
+kind     = "locale"
+summary  = "The translation of the messages for the locale he_IL"
+code     = ["src/humanize/locale/he_IL/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/he-il.md"
+
+[features.hu-hu]
+kind     = "locale"
+summary  = "The translation of the messages for the locale hu_HU"
+code     = ["src/humanize/locale/hu_HU/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/hu-hu.md"
+
+[features.id-id]
+kind     = "locale"
+summary  = "The translation of the messages for the locale id_ID"
+code     = ["src/humanize/locale/id_ID/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/id-id.md"
+
+[features.it-it]
+kind     = "locale"
+summary  = "The translation of the messages for the locale it_IT"
+code     = ["src/humanize/locale/it_IT/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/it-it.md"
+
+[features.ja-jp]
+kind     = "locale"
+summary  = "The translation of the messages for the locale ja_JP"
+code     = ["src/humanize/locale/ja_JP/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/ja-jp.md"
+
+[features.ko-kr]
+kind     = "locale"
+summary  = "The translation of the messages for the locale ko_KR"
+code     = ["src/humanize/locale/ko_KR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+exemplar = true
+verify   = "verify/ko-kr.md"
+
+[features.lv]
+kind     = "locale"
+summary  = "The translation of the messages for the locale lv"
+code     = ["src/humanize/locale/lv/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/lv.md"
+
+[features.nb]
+kind     = "locale"
+summary  = "The translation of the messages for the locale nb"
+code     = ["src/humanize/locale/nb/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/nb.md"
+
+[features.nl-nl]
+kind     = "locale"
+summary  = "The translation of the messages for the locale nl_NL"
+code     = ["src/humanize/locale/nl_NL/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/nl-nl.md"
+
+[features.pl-pl]
+kind     = "locale"
+summary  = "The translation of the messages for the locale pl_PL"
+code     = ["src/humanize/locale/pl_PL/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/pl-pl.md"
+
+[features.pt-br]
+kind     = "locale"
+summary  = "The translation of the messages for the locale pt_BR"
+code     = ["src/humanize/locale/pt_BR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/pt-br.md"
+
+[features.pt-pt]
+kind     = "locale"
+summary  = "The translation of the messages for the locale pt_PT"
+code     = ["src/humanize/locale/pt_PT/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/pt-pt.md"
+
+[features.ru-ru]
+kind     = "locale"
+summary  = "The translation of the messages for the locale ru_RU"
+code     = ["src/humanize/locale/ru_RU/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/ru-ru.md"
+
+[features.si-lk]
+kind     = "locale"
+summary  = "The translation of the messages for the locale si_LK"
+code     = ["src/humanize/locale/si_LK/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/si-lk.md"
+
+[features.sk-sk]
+kind     = "locale"
+summary  = "The translation of the messages for the locale sk_SK"
+code     = ["src/humanize/locale/sk_SK/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/sk-sk.md"
+
+[features.sl-si]
+kind     = "locale"
+summary  = "The translation of the messages for the locale sl_SI"
+code     = ["src/humanize/locale/sl_SI/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/sl-si.md"
+
+[features.sv-se]
+kind     = "locale"
+summary  = "The translation of the messages for the locale sv_SE"
+code     = ["src/humanize/locale/sv_SE/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/sv-se.md"
+
+[features.tlh]
+kind     = "locale"
+summary  = "The translation of the messages for the locale tlh"
+code     = ["src/humanize/locale/tlh/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/tlh.md"
+
+[features.tr-tr]
+kind     = "locale"
+summary  = "The translation of the messages for the locale tr_TR"
+code     = ["src/humanize/locale/tr_TR/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/tr-tr.md"
+
+[features.uk-ua]
+kind     = "locale"
+summary  = "The translation of the messages for the locale uk_UA"
+code     = ["src/humanize/locale/uk_UA/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/uk-ua.md"
+
+[features.uz]
+kind     = "locale"
+summary  = "The translation of the messages for the locale uz"
+code     = ["src/humanize/locale/uz/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/uz.md"
+
+[features.vi-vn]
+kind     = "locale"
+summary  = "The translation of the messages for the locale vi_VN"
+code     = ["src/humanize/locale/vi_VN/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/vi-vn.md"
+
+[features.zh-cn]
+kind     = "locale"
+summary  = "The translation of the messages for the locale zh_CN"
+code     = ["src/humanize/locale/zh_CN/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/zh-cn.md"
+
+[features.zh-hk]
+kind     = "locale"
+summary  = "The translation of the messages for the locale zh_HK"
+code     = ["src/humanize/locale/zh_HK/LC_MESSAGES/humanize.po"]
+tests    = ["tests/test_i18n.py"]
+docs     = ["docs/i18n.md#::: humanize.i18n"]
+change   = []
+verify   = "verify/zh-hk.md"
+
+[features.agent-check]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/agent-check.yml"
+code     = [".github/workflows/agent-check.yml"]
+tests    = []
+docs     = ["AGENTS.md"]
+change   = []
+verify   = "verify/agent-check.md"
+
+[features.benchmark]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/benchmark.yml"
+code     = [".github/workflows/benchmark.yml"]
+tests    = ["tests/test_benchmarks.py"]
+docs     = []
+change   = []
+verify   = "verify/benchmark.md"
+
+[features.docs]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/docs.yml"
+code     = [".github/workflows/docs.yml", "mkdocs.yml", ".readthedocs.yml", "docs/requirements.txt", "docs/css"]
+tests    = []
+docs     = ["README.md", "docs/index.md"]
+change   = []
+verify   = "verify/docs.md"
+
+[features.labels]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/labels.yml"
+code     = [".github/workflows/labels.yml", ".github/labels.yml"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/labels.md"
+
+[features.lint]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/lint.yml"
+code     = [".github/workflows/lint.yml", ".pre-commit-config.yaml", ".yamlfmt.yaml", "requirements-mypy.txt", "src/humanize/py.typed", "src/humanize/__init__.py", ".github/renovate.json", ".github/workflows/actions.lock"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/lint.md"
+
+[features.profile-issue-authors]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/profile-issue-authors.yml"
+code     = [".github/workflows/profile-issue-authors.yml"]
+tests    = []
+docs     = [".github/FUNDING.yml", ".github/SECURITY.md"]
+change   = []
+verify   = "verify/profile-issue-authors.md"
+
+[features.profile-pr-authors]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/profile-pr-authors.yml"
+code     = [".github/workflows/profile-pr-authors.yml"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/profile-pr-authors.md"
+
+[features.release]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/release.yml"
+code     = [".github/workflows/release.yml"]
+tests    = []
+docs     = ["RELEASING.md", "LICENCE"]
+change   = []
+verify   = "verify/release.md"
+
+[features.release-drafter]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/release-drafter.yml"
+code     = [".github/workflows/release-drafter.yml", ".github/release-drafter.yml"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/release-drafter.md"
+
+[features.require-pr-label]
+kind     = "tooling"
+summary  = "The CI workflow .github/workflows/require-pr-label.yml"
+code     = [".github/workflows/require-pr-label.yml"]
+tests    = []
+docs     = [".github/ISSUE_TEMPLATE.md", ".github/PULL_REQUEST_TEMPLATE.md"]
+change   = []
+verify   = "verify/require-pr-label.md"
+
+[features.test]
+kind     = "tooling"
+summary  = "The CI workflow that runs the test suite on every supported Python"
+code     = [".github/workflows/test.yml", "tox.ini", "pyproject.toml", "tests/__init__.py"]
+tests    = ["tests/test_*.py"]
+docs     = [".github/CONTRIBUTING.md"]
+change   = []
+exemplar = true
+verify   = "verify/test.md"
+
+[features.check]
+kind     = "tooling"
+summary  = "The script scripts/check or its module of the repository checks"
+code     = ["scripts/check", ".gitignore"]
+tests    = []
+docs     = ["AGENTS.md", "CLAUDE.md", "docs/features.md"]
+change   = []
+verify   = "verify/check.md"
+
+[features.new]
+kind     = "tooling"
+summary  = "The script scripts/new or its module of the repository checks"
+code     = ["scripts/new"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/new.md"
+
+[features.map-check]
+kind     = "tooling"
+summary  = "The script scripts/map-check or its module of the repository checks"
+code     = ["scripts/map_check.py", "scripts/repo_files.py", "docs/features.toml"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/map-check.md"
+
+[features.doc-check]
+kind     = "tooling"
+summary  = "The script scripts/doc-check or its module of the repository checks"
+code     = ["scripts/doc_check.py"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/doc-check.md"
+
+[features.verify-walk]
+kind     = "tooling"
+summary  = "The script scripts/verify-walk or its module of the repository checks"
+code     = ["scripts/verify_walk.py"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/verify-walk.md"
+
+[features.update-translations]
+kind     = "tooling"
+summary  = "The script that updates the translation files"
+code     = ["scripts/update-translations.sh"]
+tests    = []
+docs     = []
+change   = []
+verify   = "verify/update-translations.md"

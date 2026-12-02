@@ -1,0 +1,61 @@
+name: Agent check
+
+# The feature map check and the doc check are required on every pull request. The verify walk runs
+# on every pull request, on pushes to main and weekly, on each platform the package supports, so a
+# verify block that only fails on one platform is found.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  map-and-docs:
+    name: Map and doc checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # the check compares against the default branch, so the merge base must resolve
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Map check and doc check
+        run: python scripts/map_check.py && python scripts/doc_check.py
+
+  verify-walk:
+    name: Verify walk (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install the package and compile the translations
+        run: |
+          python -m pip install -e ".[tests]"
+          python -m pip install babel
+          pybabel compile --directory src/humanize/locale --domain humanize
+      - name: Walk every verify block
+        run: python scripts/verify_walk.py --report verify-failures.md
+      - name: Upload the walk report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-failures-${{ matrix.os }}
+          path: verify-failures.md
+          if-no-files-found: ignore
